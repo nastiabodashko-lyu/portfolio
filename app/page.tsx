@@ -2,6 +2,7 @@ import Link from "next/link";
 import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
 import SectionHeading from "@/components/SectionHeading";
+import WorkModal from "@/components/WorkModal";
 import { projects } from "@/content/projects";
 import { about, experience, site, testimonials } from "@/content/site";
 
@@ -14,6 +15,7 @@ export default function HomePage() {
       <About />
       <Testimonials />
       <Experience />
+      <WorkModal />
     </>
   );
 }

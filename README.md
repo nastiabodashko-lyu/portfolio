@@ -23,6 +23,8 @@ app/
   not-found.tsx         404
   globals.css           Design tokens, light/dark themes, base + component layers
 components/
+  WorkModal.tsx         Overlay sheet that presents case studies (client)
+  CaseStudy.tsx         The case study itself — shared by the page and the modal
   Nav.tsx               Sticky nav, mobile sheet, theme toggle
   Footer.tsx            Contact CTA + socials
   Marquee.tsx           Scrolling discipline strip
@@ -36,6 +38,32 @@ content/
   site.ts               Name, role, contact, about, experience, testimonials
   projects.ts           All four case studies (typed content blocks)
 ```
+
+## How case studies are presented
+
+Clicking a project on the home page opens it in a **modal sheet** over the grid
+rather than navigating away — the pattern from
+[thelonelypixel.co.uk](https://www.thelonelypixel.co.uk/work/video-arts/).
+
+It is progressive enhancement, not a replacement for the routes:
+
+- Cards and prev/next stay plain `<Link>`s to `/work/<slug>/`. `WorkModal`
+  intercepts plain left-clicks in the **capture phase** (ahead of next/link's
+  own handler) and opens the sheet instead.
+- Opening pushes the real URL, so the address bar, reload, sharing and the back
+  button behave as if the page had been visited. Switching projects inside the
+  sheet *replaces* the entry, so Back always closes rather than stepping back
+  through each project.
+- A direct visit to `/work/<slug>/` renders the full standalone page — same
+  `CaseStudy` component, `variant="page"`. That is also what cmd/middle-click
+  and no-JS visitors get.
+
+Closes on Escape, the Close button, the backdrop, or Back. While open it locks
+page scroll (restoring the exact grid position on close), traps focus, and sets
+`document.title`.
+
+To go back to plain page navigation, remove `<WorkModal />` from
+[app/page.tsx](app/page.tsx) — nothing else depends on it.
 
 ## Editing content
 
