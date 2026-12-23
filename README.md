@@ -23,6 +23,7 @@ app/
   not-found.tsx         404
   globals.css           Design tokens, light/dark themes, base + component layers
 components/
+  Frame.tsx             The fixed viewport window (decorative)
   WorkModal.tsx         Overlay sheet that presents case studies (client)
   CaseStudy.tsx         The case study itself — shared by the page and the modal
   Nav.tsx               Sticky nav, mobile sheet, theme toggle
@@ -38,6 +39,31 @@ content/
   site.ts               Name, role, contact, about, experience, testimonials
   projects.ts           All four case studies (typed content blocks)
 ```
+
+## The frame and pixel grid
+
+The site sits inside a rounded window inset from the viewport edges, with a
+fine pixel grid behind each page's hero — the treatment from
+[thelonelypixel.co.uk](https://www.thelonelypixel.co.uk/).
+
+Both are pure CSS in [app/globals.css](app/globals.css), driven by three tokens
+(`--frame`, `--frame-radius`, `--pixel`) that step up at 768px and 1100px:
+
+- **`.frame`** is one fixed, inert element doing two jobs. A very large outer
+  `box-shadow` in `var(--bg)` paints over everything outside the window, which
+  is what rounds the corners of the content scrolling behind it; an `inset`
+  shadow draws the hairline. Nothing is clipped or re-parented, so the page
+  structure is untouched.
+- **`.hero::before`** is the pixel field: a 1px dot on a 4px grid, bleeding the
+  full width of the window and dissolving down the hero via a mask. It sits
+  behind the text (`z-index: -1`) so it never dulls the project screenshots.
+
+The nav sticks to `var(--frame)` rather than 0, and `body` carries a matching
+`padding-top`, so nothing hides under the top band. The work modal is inset by
+`var(--frame) + 0.75rem` so the sheet nests inside the window.
+
+In light mode `--pixel` is a dark dot and reads as paper texture; in dark mode
+it is a faint white dot, as in the reference.
 
 ## How case studies are presented
 

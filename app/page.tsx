@@ -22,7 +22,7 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <section className="shell pt-16 pb-20 md:pt-28 md:pb-28">
+    <section className="hero shell pt-16 pb-20 md:pt-28 md:pb-28">
       <div className="flex flex-col gap-10">
         <div className="reveal flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="inline-flex items-center gap-2 text-xs tracking-[0.18em] uppercase">

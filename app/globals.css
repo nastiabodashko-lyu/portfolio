@@ -31,6 +31,12 @@
   --line: #e0ddd5;
   --line-strong: #cfcbc1;
   --accent: #121212;
+
+  /* The viewport frame and its pixel grid */
+  --frame: 0.625rem;
+  --frame-radius: 0.875rem;
+  --pixel: rgba(18, 18, 18, 0.13);
+  --pixel-gap: 4px;
 }
 
 :root.dark {
@@ -44,6 +50,15 @@
   --line: #26262a;
   --line-strong: #35353b;
   --accent: #f4f3f0;
+  --pixel: rgba(255, 255, 255, 0.085);
+}
+
+@media (min-width: 768px) {
+  :root { --frame: 1.125rem; --frame-radius: 1.125rem; }
+}
+
+@media (min-width: 1100px) {
+  :root { --frame: 1.75rem; --frame-radius: 1.625rem; }
 }
 
 @layer base {
@@ -54,10 +69,11 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: calc(6rem + var(--frame));
   }
 
   body {
+    padding-top: var(--frame);
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
@@ -141,6 +157,64 @@
     transform: none;
   }
 
+  /* ---------- Viewport frame + pixel grid ---------- */
+
+  /* One element does both jobs: the huge outer shadow paints the page colour
+     over everything outside the window — which is what rounds the corners of
+     the content scrolling behind it — and the inset shadow draws the hairline. */
+  .frame {
+    position: fixed;
+    inset: var(--frame);
+    z-index: 70;
+    pointer-events: none;
+    border-radius: var(--frame-radius);
+    box-shadow:
+      0 0 0 100vmax var(--bg),
+      inset 0 0 0 1px var(--line);
+  }
+
+  @media print {
+    .frame { display: none; }
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* The pixel field: a 1px dot on a 4px grid, bleeding the full width of the
+     window and dissolving before the hero ends. Sits behind the hero text. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * (var(--frame) + 5rem));
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      var(--pixel) 0.75px,
+      transparent 0
+    );
+    background-size: var(--pixel-gap) var(--pixel-gap);
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 46%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 46%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 100%
+    );
+  }
+
   /* ---------- Work modal ---------- */
   .work-modal {
     position: fixed;
@@ -175,7 +249,8 @@
 
   @media (min-width: 900px) {
     .work-modal {
-      padding: 1.25rem 1.25rem 1.25rem 0;
+      padding: calc(var(--frame) + 0.75rem);
+      padding-left: 0;
     }
     .work-modal__panel {
       width: min(84%, 1180px);

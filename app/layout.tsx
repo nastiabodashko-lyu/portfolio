@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Frame from "@/components/Frame";
 import ScrollReveal from "@/components/ScrollReveal";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <ScrollReveal />
+        <Frame />
       </body>
     </html>
   );

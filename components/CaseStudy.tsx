@@ -21,7 +21,7 @@ export default function CaseStudy({
 
   return (
     <article>
-      <header className={`shell ${inModal ? "pt-8 pb-12 md:pt-10 md:pb-14" : "pt-12 pb-16 md:pt-20 md:pb-20"}`}>
+      <header className={`hero shell ${inModal ? "pt-8 pb-12 md:pt-10 md:pb-14" : "pt-12 pb-16 md:pt-20 md:pb-20"}`}>
         {!inModal && (
           <Link
             href="/#work"
