@@ -20,7 +20,10 @@ const display = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nastiabodashko-lyu.github.io/portfolio/"),
+  metadataBase: new URL(
+    // Vercel (canonical) by default; the Pages workflow overrides this.
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-sepia-one-20.vercel.app",
+  ),
   title: {
     default: `${site.name} — ${site.role}`,
     template: `%s — ${site.name}`,
