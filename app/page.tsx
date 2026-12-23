@@ -65,7 +65,7 @@ function Hero() {
               View selected work
             </Link>
             <a
-              href={site.resumeHref}
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${site.resumeHref}`}
               className="rounded-full border px-5 py-3 text-sm font-medium transition-colors hover:bg-[var(--bg-sunken)]"
               style={{ borderColor: "var(--line-strong)" }}
             >

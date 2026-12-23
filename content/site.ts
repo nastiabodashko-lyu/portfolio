@@ -1,5 +1,5 @@
 export const site = {
-  name: "Your Name",
+  name: "Anastasiia Bodashko",
   role: "Product Designer",
   tagline: "Designing clear, scalable product experiences for complex software.",
   location: "Remote — Europe",

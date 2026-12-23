@@ -20,7 +20,7 @@ const display = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://nastiabodashko-lyu.github.io/portfolio/"),
   title: {
     default: `${site.name} — ${site.role}`,
     template: `%s — ${site.name}`,

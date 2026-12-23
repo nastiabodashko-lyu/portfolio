@@ -62,17 +62,31 @@ Each project is a typed `Project`. Case-study bodies are built from `Block`s:
 
 Adding a project to the `projects` array automatically creates `/work/<slug>/`, adds it to the home grid, and wires it into the prev/next navigation.
 
-## Swapping placeholders for real work
+## Project imagery
 
-1. **Images.** Drop files in `public/` and replace `<ProjectVisual />` with `next/image`:
-   ```tsx
-   <Image src="/work/parentpulse/cover.png" alt="" width={1600} height={900} />
-   ```
-   `images.unoptimized` is already set in `next.config.ts` (required for static export).
-2. **Copy.** Replace anything marked *Placeholder* in `content/site.ts`.
-3. **Portrait.** The About section has a portrait placeholder in `app/page.tsx`.
-4. **Résumé.** Add `public/resume.pdf` or point `site.resumeHref` elsewhere.
-5. **Metadata.** Set the real domain in `metadataBase` in `app/layout.tsx`.
+Screens live in `public/work/<slug>/` and were exported from the **Kapsys** Figma
+file (`saNwvJaHDycTEbHQZcOtYO`) at 1440px wide.
+
+A `Shot` (`src`, `alt`, `width`, `height`) attaches an image to content:
+
+- `Project.cover` — the work-grid card and the case-study hero
+- a `visual` block's `shot` — an in-body figure
+
+`ProjectVisual` renders the image when a `Shot` is present and falls back to the
+abstract wireframe placeholder when it isn't. Cards crop to 16:10 and case-study
+heroes to 16:9 (`object-top`, so screenshots crop from the bottom only); in-body
+figures keep their natural aspect ratio.
+
+**RevVue still uses the placeholder.** Its Figma page contains Inbox screens only
+— no Integrations frames, which is what that case study is about. Three Inbox
+exports sit unused in `public/work/revvue/` if you want them.
+
+## Remaining placeholders
+
+1. **Copy.** Replace anything marked *Placeholder* in `content/site.ts`.
+2. **Portrait.** The About section has a portrait placeholder in `app/page.tsx`.
+3. **Résumé.** Add `public/resume.pdf` or point `site.resumeHref` elsewhere.
+4. **Metadata.** Set the real domain in `metadataBase` in `app/layout.tsx`.
 
 ## Design notes
 
