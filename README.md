@@ -131,9 +131,28 @@ abstract wireframe placeholder when it isn't. Cards crop to 16:10 and case-study
 heroes to 16:9 (`object-top`, so screenshots crop from the bottom only); in-body
 figures keep their natural aspect ratio.
 
-**RevVue still uses the placeholder.** Its Figma page contains Inbox screens only
-— no Integrations frames, which is what that case study is about. Three Inbox
-exports sit unused in `public/work/revvue/` if you want them.
+**RevVue shows Inbox screens, not Integrations.** No Integrations frames exist in
+the Figma file, so the cover and the "Elsewhere in the product" figures come from
+the shared inbox instead. Swap them if Integrations screens turn up.
+
+### Redactions
+
+Screenshots are real product captures, so personal data is removed before they
+are committed — these are published files, and a deleted commit is still in the
+history. Everything removed so far:
+
+| Screens | Removed | Replaced with |
+|---|---|---|
+| `nick/*` | the signed-in account row (photo, name, address) | a grey silhouette and `Jordan Avery / jordan@nick.app` |
+| `revvue/*` | `@gmail.com` and `@neate.no` addresses | the same local parts on `@example.com` |
+
+Redacted text is re-rendered in Aktiv Grotesk at the size and weight measured
+from the surrounding pixels, so the edits are not visible. `@revvue.ai`
+addresses are left as they are — that is the product's own domain.
+
+**Still unredacted:** the ParentPulse screenshots carry respondent names
+(“Cortland Armor”, “Brianna DeBrudy”) and a school reference. Worth checking
+whether that is seeded demo data before the site gets traffic.
 
 ## Remaining placeholders
 

@@ -327,6 +327,12 @@ export const projects: Project[] = [
     category: "B2B SaaS · Integrations",
     year: "2024",
     accent: "#7c3aed",
+    cover: {
+      src: "/work/revvue/inbox-ticket.png",
+      alt: "RevVue's shared inbox with a conversation open beside suggested booking replies",
+      width: 1734,
+      height: 1086,
+    },
     meta: [
       { label: "Role", value: "Product Designer" },
       { label: "Scope", value: "Integrations product area, IA, design system" },
@@ -419,8 +425,43 @@ export const projects: Project[] = [
         ],
       },
       {
-        id: "outcome",
+        id: "product",
         label: "04",
+        heading: "Elsewhere in the product",
+        blocks: [
+          {
+            type: "text",
+            body: [
+              "Integrations sit inside a wider platform, and the same patterns carry through it — including the shared inbox, where connected mail accounts arrive as tickets and replies can be drafted with AI in a chosen brand voice.",
+            ],
+          },
+          {
+            type: "visual",
+            caption: "Brand voice selection for an AI-assisted reply",
+            shape: "wide",
+            shot: {
+              src: "/work/revvue/brand-voice.png",
+              alt: "The reply composer with the brand voice menu open, offering Playful, Informal, Formal and Friendly",
+              width: 1732,
+              height: 1088,
+            },
+          },
+          {
+            type: "visual",
+            caption: "A reply being generated in the selected voice, with suggested next steps",
+            shape: "wide",
+            shot: {
+              src: "/work/revvue/ai-reply.png",
+              alt: "A booking conversation with an AI-assisted reply generating and suggested follow-up actions below it",
+              width: 1740,
+              height: 1088,
+            },
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        label: "05",
         heading: "The outcome",
         blocks: [
           {
