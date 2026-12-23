@@ -37,14 +37,18 @@ export const metadata: Metadata = {
   },
 };
 
-/** Applies the stored theme before paint so there is no flash. */
+/**
+ * Applies the stored theme before paint so there is no flash.
+ *
+ * Light is the default for everyone: dark is used only when this visitor has
+ * picked it with the toggle, not when their OS happens to be set that way.
+ */
 const themeScript = `
 (function(){
   try {
-    var stored = localStorage.getItem('theme');
-    var dark = stored ? stored === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (dark) document.documentElement.classList.add('dark');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
   } catch (e) {}
 })();
 `;

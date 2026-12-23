@@ -163,7 +163,7 @@ whether that is seeded demo data before the site gets traffic.
 
 ## Design notes
 
-- **Theme** — tokens (`--bg`, `--fg`, `--line`, …) are defined in `app/globals.css` for light and dark. An inline script in `<head>` applies the stored theme before paint, so there is no flash.
+- **Theme** — tokens (`--bg`, `--fg`, `--line`, …) are defined in `app/globals.css` for light and dark. **Light is the default for every visitor**; dark is used only when someone picks it with the toggle, so the OS setting is deliberately ignored. An inline script in `<head>` applies the stored choice before paint, so there is no flash.
 - **Accents** — each project carries an `accent` hex used for its visuals, bullets, and step numbers.
 - **Motion** — `.reveal` fades elements in on scroll; `prefers-reduced-motion` disables it, and a `no-js` fallback keeps everything visible without JavaScript.
 - **Type** — Inter for UI, Instrument Serif for display italics.
